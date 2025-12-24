@@ -1,6 +1,8 @@
 import express from "express";
 import router from "./routes/api";
 import db from "./utils/database";
+import { Request, Response } from "express";
+
 
 async function init() {
   const databaseStatus = await db();
@@ -12,6 +14,13 @@ async function init() {
   const PORT = 3000;
 
   app.use(express.json());
+
+  app.get('/', (req : Request, res : Response) => {
+    res.status(200).json({
+      message : "Success get endpoint /",
+      data : null
+    })
+  })
 
   app.use("/api", router);
 
